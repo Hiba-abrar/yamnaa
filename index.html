@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 19th, Yamna! 🎂</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="sparkle-field" aria-hidden="true"></div>
+
+<nav class="top-nav">
+  <a class="brand" href="index.html">✨ for Yamna</a>
+  <ul class="nav-links">
+    <li><a class="current" href="index.html">Home</a></li>
+    <li><a href="awards.html">Superlatives</a></li>
+    <li><a href="letter.html">A Letter</a></li>
+    <li><a href="quiz.html">The Quiz</a></li>
+    <li><a href="reasons.html">Reasons</a></li>
+    <li><a href="wishes.html">Make a Wish</a></li>
+  </ul>
+</nav>
+
+<main class="page">
+  <section class="hero">
+    <span class="eyebrow">July 29th, her day</span>
+    <h1>Happy 19th Birthday,<br>Yamna</h1>
+    <p class="lede">Nineteen candles, nineteen years of you being exactly the kind of
+      person people are lucky to know. This whole little website is your birthday
+      present — go on, explore it.</p>
+  </section>
+
+  <div class="cake-wrap">
+    <div class="cake">
+      <div class="candles-row" id="candles"></div>
+      <div class="tiers">
+        <div class="tier top"></div>
+        <div class="tier mid"></div>
+        <div class="tier base"></div>
+        <div class="plate"></div>
+      </div>
+    </div>
+  </div>
+  <p class="cake-hint">Blow out all 19 candles…</p>
+
+  <div class="flame-divider" aria-hidden="true">✦ ✦ ✦</div>
+
+  <section style="text-align:center;">
+    <h2>Where do you want to go first?</h2>
+    <div class="cta-row">
+      <a class="btn" href="letter.html">Read Your Letter</a>
+      <a class="btn ghost" href="awards.html">Your Superlatives</a>
+    </div>
+    <div class="cta-row">
+      <a class="btn ghost" href="quiz.html">Take the Quiz</a>
+      <a class="btn ghost" href="reasons.html">Reasons We Adore You</a>
+      <a class="btn ghost" href="wishes.html">Leave a Wish</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  Made with a <span class="heart">♡</span> for Yamna's 19th — July 29.
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // build 19 candles for the signature cake
+  const row = document.getElementById('candles');
+  for(let i=0;i<19;i++){
+    const btn = document.createElement('button');
+    btn.className = 'candle';
+    btn.setAttribute('aria-label', 'Candle ' + (i+1) + ', tap to blow out all candles');
+    btn.innerHTML = '<span class="flame"></span>';
+    row.appendChild(btn);
+  }
+  // one tap on any candle blows out all of them + celebrates
+  (function(){
+    const candles = row.querySelectorAll('.candle');
+    const hint = document.querySelector('.cake-hint');
+    let blown = false;
+
+    function blowAll(originEl){
+      if(blown) return;
+      blown = true;
+      candles.forEach((c, idx)=>{
+        setTimeout(()=> c.classList.add('out'), idx * 35);
+      });
+      if(hint) hint.textContent = 'Make a wish, birthday girl! 🎉';
+      const rect = originEl.getBoundingClientRect();
+      setTimeout(()=>{
+        window.celebrate('HAPPY BIRTHDAY GURLLL!!! 🎉');
+        window.burstConfetti(rect.left + rect.width/2, rect.top, 60);
+      }, candles.length * 35 + 120);
+    }
+
+    candles.forEach(c=>{
+      c.addEventListener('click', (e)=> blowAll(e.currentTarget));
+    });
+  })();
+</script>
+</body>
+</html>

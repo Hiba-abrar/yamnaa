@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Make a Wish — Yamna</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="sparkle-field" aria-hidden="true"></div>
+
+<nav class="top-nav">
+  <a class="brand" href="index.html">✨ for Yamna</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="awards.html">Superlatives</a></li>
+    <li><a href="letter.html">A Letter</a></li>
+    <li><a href="quiz.html">The Quiz</a></li>
+    <li><a href="reasons.html">Reasons</a></li>
+    <li><a class="current" href="wishes.html">Make a Wish</a></li>
+  </ul>
+</nav>
+
+<main class="page">
+  <section class="hero">
+    <span class="eyebrow">🎈 send one up 🎈</span>
+    <h1>Make a Wish</h1>
+    <p class="lede">Write a birthday wish for Yamna and watch it float away
+      like a little balloon. 🎀 It stays saved on this device, so it'll
+      still be floating here next time you visit.</p>
+  </section>
+
+  <form class="wish-form" data-wish-form>
+    <label for="wish-input" style="position:absolute; left:-9999px;">Your wish for Yamna</label>
+    <input id="wish-input" type="text" maxlength="80" placeholder="Type a birthday wish… 🌸" required>
+    <button class="btn" type="submit">Send it up ✦</button>
+  </form>
+
+  <div class="wish-board" aria-live="polite"></div>
+
+  <div class="candle-blow">
+    <p class="lede" style="margin-bottom:1rem;">Or just set off some confetti, no reason needed. 🎊</p>
+    <button class="btn ghost" data-confetti-btn>Celebrate 🎉</button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  Made with a <span class="heart">♡</span> for Yamna's 19th — July 29.
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
